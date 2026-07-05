@@ -1,0 +1,4 @@
+# Canonical host: redirect apex -> www (301) to avoid duplicate content.
+# Requires both fehrensen-coaching.de and www.fehrensen-coaching.de to be
+# custom domains on the Cloudflare Pages project.
+https://fehrensen-coaching.de/* https://www.fehrensen-coaching.de/:splat 301
