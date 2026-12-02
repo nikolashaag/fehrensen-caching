@@ -9,6 +9,8 @@ const setAt = (o, k, v) => {
   for (let i = 0; i < ks.length - 1; i++) a = a[ks[i]] = a[ks[i]] || {};
   a[ks[ks.length - 1]] = v;
 };
+// content.json stores image paths relative to the site root; /admin/ would resolve them under /admin/.
+const imgUrl = (p) => (!p || /^(https?:)?\//.test(p) ? p || '' : '/' + p);
 
 let data = {};
 
@@ -34,7 +36,7 @@ function field(f) {
     const row = document.createElement('div');
     row.className = 'imgrow';
     const img = document.createElement('img');
-    img.src = val || '';
+    img.src = imgUrl(val);
     img.alt = '';
     const pick = document.createElement('div');
     pick.className = 'pick';
@@ -53,7 +55,7 @@ function field(f) {
       const res = await jsonOrNull(`${API}/upload`, { method: 'POST', body: fd });
       if (res && res.path) {
         setAt(data, f.key, res.path);
-        img.src = res.path;
+        img.src = imgUrl(res.path);
         hint.textContent = res.path;
         markDirty();
       } else {
